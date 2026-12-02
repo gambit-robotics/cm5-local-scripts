@@ -11,6 +11,7 @@ Raspberry Pi setup scripts for kiosk displays, boot splash, audio/firmware confi
 | [plymouth/](plymouth/) | Animated boot splash screen | `setup-bootsplash.sh` |
 | [audio/](audio/) | Boot chime (plays early in boot) | `setup-audio.sh` |
 | [config/](config/) | Pi boot, audio & power-button configs | `config.txt`, `asound.conf`, `logind-power-button.conf` |
+| [network/](network/) | Moves traffic to Wi-Fi when the wired link stalls with the link still up, and resets the USB adapter | `setup-eth-watchdog.sh` |
 
 > **Auto-rotate** has been removed from this repo. Use [gambit-robotics/viam-accelerometer](https://github.com/gambit-robotics/viam-accelerometer) instead.
 
