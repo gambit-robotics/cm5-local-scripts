@@ -151,6 +151,15 @@ install_config() {
         echo "Warning: config/logind-power-button.conf not found, skipping logind drop-in"
     fi
 
+    # ARP flux: with wired and Wi-Fi on one L2 segment, a Wi-Fi stall took down the wired link too
+    if [[ -f "$SCRIPT_DIR/config/sysctl-arp.conf" ]]; then
+        echo "Installing sysctl drop-in to /etc/sysctl.d/90-gambit-arp.conf..."
+        install -m 0644 "$SCRIPT_DIR/config/sysctl-arp.conf" /etc/sysctl.d/90-gambit-arp.conf
+        sysctl -q -p /etc/sysctl.d/90-gambit-arp.conf
+    else
+        echo "Warning: config/sysctl-arp.conf not found, skipping ARP sysctl drop-in"
+    fi
+
     echo "System configuration installed."
 }
 
