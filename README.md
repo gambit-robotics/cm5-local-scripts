@@ -10,7 +10,7 @@ Raspberry Pi setup scripts for kiosk displays, boot splash, audio/firmware confi
 | [kiosk/](kiosk/) | Chromium fullscreen kiosk | `setup-kiosk-wayland.sh` |
 | [plymouth/](plymouth/) | Animated boot splash screen | `setup-bootsplash.sh` |
 | [audio/](audio/) | Boot chime (plays early in boot) | `setup-audio.sh` |
-| [config/](config/) | Pi boot, audio & power-button configs | `config.txt`, `asound.conf`, `logind-power-button.conf` |
+| [config/](config/) | Pi boot, audio & power-button configs | `config.txt`, `asound.conf`, `logind-power-button.conf`, `sysctl-arp.conf` |
 
 > **Auto-rotate** has been removed from this repo. Use [gambit-robotics/viam-accelerometer](https://github.com/gambit-robotics/viam-accelerometer) instead.
 
@@ -173,6 +173,7 @@ Reference configuration files for Raspberry Pi CM4/CM5.
 | `config.txt` | `/boot/firmware/config.txt` | Boot config (I2C, SPI, display, camera) |
 | `asound.conf` | `/etc/asound.conf` | ALSA audio routing for USB audio device |
 | `logind-power-button.conf` | `/etc/systemd/logind.conf.d/50-gambit-power-button.conf` | Ignore short taps, require >=5s hold to power off (GMBT-156) |
+| `sysctl-arp.conf` | `/etc/sysctl.d/90-gambit-arp.conf` | Each NIC answers ARP only for its own address, so a Wi-Fi stall can't take down the wired link (applied immediately) |
 
 Install with `make install-config`. Reboot required after changing `/boot/firmware/config.txt`.
 
