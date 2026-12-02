@@ -1,0 +1,12 @@
+[Unit]
+Description=Gambit: move traffic to Wi-Fi when the wired link stalls
+After=NetworkManager.service
+
+[Service]
+Environment=IFACE=eth1
+ExecStart=/usr/local/sbin/gambit-eth-watchdog
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
